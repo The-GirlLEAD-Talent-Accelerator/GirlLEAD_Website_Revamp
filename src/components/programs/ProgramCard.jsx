@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 export default function ProgramCard({ title, image, description, applyLink, objectPosition = "center top" }) {
   const [tapped, setTapped] = useState(false);
@@ -51,15 +52,25 @@ export default function ProgramCard({ title, image, description, applyLink, obje
         <p className="text-white/90 text-xs sm:text-sm leading-relaxed mb-4">
           {description}
         </p>
-        <a
-          href={applyLink || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="text-text-accentTeal underline text-xs sm:text-sm font-medium hover:text-brand-primary transition-colors duration-200"
-        >
-          Apply Now
-        </a>
+        {applyLink ? (
+  <a
+    href={applyLink}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={(e) => e.stopPropagation()}
+    className="text-text-accentTeal underline text-xs sm:text-sm font-medium"
+  >
+    Apply Now
+  </a>
+) : (
+  <Link
+    to={`/coming-soon?program=${encodeURIComponent(title)}`}
+    onClick={(e) => e.stopPropagation()}
+    className="text-text-accentTeal underline text-xs sm:text-sm font-medium"
+  >
+    Apply Now
+  </Link>
+)}
       </div>
     </div>
   );

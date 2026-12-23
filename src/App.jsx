@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import AboutPage from "./pages/AboutPage";
 import Programs from "./pages/Programs";
 import ScrollToTop from "./components/common/ScrollToTop";
+import ComingSoon from "./pages/ComingSoon";
 import "./index.css";
 
 // 404 Not Found component
@@ -31,6 +32,7 @@ function App() {
           <Route path="/" element={<Home />} /> 
           <Route path="/about" element={<AboutPage />} />
           <Route path="/programs" element={<Programs />} />
+          <Route path="/coming-soon" element={<ComingSoon />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
