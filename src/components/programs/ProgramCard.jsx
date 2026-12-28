@@ -68,7 +68,7 @@ export default function ProgramCard({ title, image, description, applyLink, obje
     onClick={(e) => e.stopPropagation()}
     className="text-text-accentTeal underline text-xs sm:text-sm font-medium"
   >
-    Apply
+    Apply Now
   </Link>
 )}
       </div>
